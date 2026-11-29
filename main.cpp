@@ -81,7 +81,7 @@ bool isValidMobile(string number)
 }
 bool isValidCard(long long number)
 {
-    if (number <= 0)
+    if (number <= 0 || countDigits(number) < 13 || countDigits(number) > 19)
         return false;
     bool shouldDouble = false;
     int sum = 0;
@@ -104,8 +104,45 @@ bool isValidCard(long long number)
 }
 void recordResult(checkRecord history[], int &total, int type, bool valid)
 {
-    history[total] = {type, valid};
-    total++;
+    if (total < 100)
+    {
+        history[total] = {type, valid};
+        total++;
+    }
+    else
+    {
+        cout << "History full, this check was not counted." << endl;
+    }
+}
+void showSummary(checkRecord history[], int total)
+{
+    int validCount = 0;
+    int invalidCount = 0;
+    int cnicCount = 0;
+    int mobileCount = 0;
+    int cardCount = 0;
+
+    for (int i = 0; i < total; i++)
+    {
+        if (history[i].valid)
+            validCount++;
+        else
+            invalidCount++;
+
+        if (history[i].type == 1)
+            cnicCount++;
+        else if (history[i].type == 2)
+            mobileCount++;
+        else if (history[i].type == 3)
+            cardCount++;
+    }
+
+    cout << "--- Session Summary ---" << endl;
+    cout << "Total checks: " << total << endl;
+    cout << "Valid: " << validCount << " | Invalid: " << invalidCount << endl;
+    cout << "CNIC checks: " << cnicCount << endl;
+    cout << "Mobile checks: " << mobileCount << endl;
+    cout << "Card checks: " << cardCount << endl;
 }
 int main()
 {
@@ -135,11 +172,21 @@ int main()
             long long cnic;
             cout << "Enter CNIC (13 digits, without dashes): ";
             cin >> cnic;
+            if (cin.fail())
+            {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cnic = 0;
+            }
             bool valid = isValidCnic(cnic);
             recordResult(history, total, 1, valid);
             if (valid)
             {
                 cout << "Valid, gender: " << genderFromCnic(cnic) << endl;
+            }
+            else if (cnic == 0)
+            {
+                cout << "Invalid, please enter digits only" << endl;
             }
             else
             {
@@ -189,44 +236,15 @@ int main()
         }
         break;
         case 4:
-        {
-            int validCount = 0;
-            int invalidCount = 0;
-            int cnicCount = 0;
-            int mobileCount = 0;
-            int cardCount = 0;
-
-            for (int i = 0; i < total; i++)
-            {
-                if (history[i].valid)
-                    validCount++;
-                else
-                    invalidCount++;
-
-                if (history[i].type == 1)
-                    cnicCount++;
-                else if (history[i].type == 2)
-                    mobileCount++;
-                else if (history[i].type == 3)
-                    cardCount++;
-            }
-
-            cout << "--- Session Summary ---" << endl;
-            cout << "Total checks: " << total << endl;
-            cout << "Valid: " << validCount << " | Invalid: " << invalidCount << endl;
-            cout << "CNIC checks: " << cnicCount << endl;
-            cout << "Mobile checks: " << mobileCount << endl;
-            cout << "Card checks: " << cardCount << endl;
-        }
-        break;
+            showSummary(history, total);
+            break;
         case 5:
             cout << "Exiting...\n";
             break;
         default:
             cout << "Invalid choice. Try again.." << endl;
             break;
-        
-        }}
-        while (choice != 5);
-        return 0;
-    } 
+        }
+    } while (choice != 5);
+    return 0;
+}
