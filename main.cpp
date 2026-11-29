@@ -5,12 +5,31 @@ struct checkRecord
     int type;
     bool valid;
 };
+int countDigits(long long n){
+    if (n==0) return 1;
+    int count=0;
+    while(n>0){
+        n=n/10;
+        count++;
+    }
+    return count;
+}
+bool isValidCnic(long long cnic){
+  if(cnic>0&&countDigits(cnic)==13){ return true;}
+  return false;
+  
+}
+char genderFromCnic(long long cnic){
+    int lastDigit=cnic%10;
+    if((lastDigit%2)==0) {return 'F';}
+    return 'M';
+}
 
 int main()
 {
     checkRecord history[100];
-    int total = 0;
-    int choice;
+    int total = 0; int count=0;
+    int choice; long long cnic;
     do
     {
         cout << "          PakVerify ID Validator          " << endl;
@@ -22,8 +41,17 @@ int main()
         cout << "Enter choice: ";
         cin >> choice;
         switch (choice){
-        case 1:
-            cout << "Coming soon...\n";
+        case 1:{
+long long cnic;
+cout<<"Enter CNIC (13 digits, without dashes): ";
+cin>>cnic;
+bool valid=isValidCnic(cnic);
+history[total]={1, valid};
+total++;
+ if(valid) {cout<<"Valid, gender: "<<genderFromCnic(cnic)<<endl;}
+else {cout<<"Invalid, "<<countDigits(cnic)<<" digits"<<endl;}
+        }
+            
         break;
     case 2:
         cout << "Coming soon...\n";
