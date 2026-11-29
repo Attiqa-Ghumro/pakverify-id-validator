@@ -8,7 +8,7 @@ Features:
 
 1. CNIC check: Exactly 13 digits, gender shown from the last digit ( odd=male, even=female).
 2. Mobile number check: accepts 03XXXXXXXXX or +923XXXXXXXXX, with clear error messages.
-3. Card umber check: 13 to 19 digits, verified with the Luhn Algorithm.
+3. Card number check: 13 to 19 digits, verified with the Luhn Algorithm.
 4. Session summary: total checks, valid, invalid, and count for each type.
 
 &#x20;
