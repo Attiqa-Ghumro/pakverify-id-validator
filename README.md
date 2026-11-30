@@ -11,7 +11,6 @@ Features:
 3. Card number check: 13 to 19 digits, verified with the Luhn Algorithm.
 4. Session summary: total checks, valid, invalid, and count for each type.
 
-&#x20;
 
 How to compile and run:
 
@@ -38,6 +37,7 @@ Limitations:
 The program checks format only, not whether the person or card really exists. Nothing the user types is stored or saved. All test data is fictional.
 
 
+Vlog: https://youtu.be/fco3AnesUEY?si=MCHS4RGXLQzF6-wi
 
 Author:
 
